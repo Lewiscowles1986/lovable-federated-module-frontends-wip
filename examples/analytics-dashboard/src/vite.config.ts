@@ -1,0 +1,21 @@
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react-swc";
+import { federation } from "@module-federation/vite";
+import { createFederationConfig } from "@host-shell/sdk";
+
+// https://vitejs.dev/config/
+export default defineConfig({
+  plugins: [
+    react(),
+    federation(
+      createFederationConfig({
+        name: "analytics_dashboard",
+        exposes: {
+          "./App": "./src/App.tsx",
+        },
+      })
+    ),
+  ],
+  server: { port: 5174 },
+  build: { target: "chrome89" },
+});
