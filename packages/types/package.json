@@ -3,17 +3,28 @@
   "version": "0.1.0",
   "description": "Shared TypeScript types for the host-shell micro-frontend ecosystem",
   "main": "./dist/index.js",
+  "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./host-modules": {
+      "types": "./src/host-modules.d.ts"
     }
   },
-  "files": ["dist"],
+  "typesVersions": {
+    "*": {
+      "host-modules": ["./src/host-modules.d.ts"]
+    }
+  },
+  "files": ["dist", "src/host-modules.d.ts"],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "prepublishOnly": "npm run build"
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build",
+    "clean": "rm -rf dist"
   },
   "devDependencies": {
     "typescript": "^5.6.0"

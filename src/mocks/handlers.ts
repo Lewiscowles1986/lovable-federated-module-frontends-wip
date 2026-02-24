@@ -3,7 +3,7 @@ import { mockApps, mockManifests } from "./data";
 import { RemoteApp } from "@/types/app-registry";
 
 // In-memory store (session-persistent)
-const apps = [...mockApps];
+let apps = [...mockApps];
 
 export const handlers = [
   // GET /api/apps — list all registered apps
