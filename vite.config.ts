@@ -49,5 +49,6 @@ export default defineConfig(({ mode }) => ({
   },
   build: {
     target: "chrome89",
+    formats: ['es']
   },
 }));
