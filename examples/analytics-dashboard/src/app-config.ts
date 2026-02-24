@@ -2,7 +2,7 @@ import { defineRemoteApp } from "@host-shell/sdk";
 
 export const appConfig = defineRemoteApp({
   name: "analytics_dashboard",
-  remoteEntryUrl: "http://localhost:5174/remoteEntry.js",
+  entryFile: "./src/App.tsx",
   exposedModule: "./App",
   metadata: {
     displayName: "Analytics Dashboard",

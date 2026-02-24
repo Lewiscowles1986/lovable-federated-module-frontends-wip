@@ -9,6 +9,7 @@
 declare module "host_shell/ui" {
   import type { ComponentType } from "react";
 
+  // All shadcn/ui components exposed by the host shell
   export const Button: ComponentType<any>;
   export const Card: ComponentType<any>;
   export const CardHeader: ComponentType<any>;
@@ -17,6 +18,8 @@ declare module "host_shell/ui" {
   export const CardContent: ComponentType<any>;
   export const CardFooter: ComponentType<any>;
   export const Badge: ComponentType<any>;
+  export const Input: ComponentType<any>;
+  export const Label: ComponentType<any>;
   export const Separator: ComponentType<any>;
   export const Tabs: ComponentType<any>;
   export const TabsContent: ComponentType<any>;
@@ -27,6 +30,16 @@ declare module "host_shell/ui" {
   export const SelectItem: ComponentType<any>;
   export const SelectTrigger: ComponentType<any>;
   export const SelectValue: ComponentType<any>;
+  export const Dialog: ComponentType<any>;
+  export const Skeleton: ComponentType<any>;
+  export const Tooltip: ComponentType<any>;
+  export const Toaster: ComponentType<any>;
+  export const SonnerToaster: ComponentType<any>;
+  export const useToast: any;
+  export const toast: any;
+  // ... and all other shadcn/ui components
+  const _default: any;
+  export default _default;
 }
 
 declare module "host_shell/lib/utils" {

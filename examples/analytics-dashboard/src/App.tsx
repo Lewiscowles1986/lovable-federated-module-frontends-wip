@@ -9,41 +9,27 @@ import {
   ArrowDownRight,
 } from "lucide-react";
 
-// ─────────────────────────────────────────────────────────────────────
-// IMPORTANT: Import strategy
-//
-// When built as a standalone federated remote, these imports resolve
-// from "host_shell/ui" via Module Federation at runtime.
-//
-// Within this monorepo, the host shell imports this component directly,
-// so we import from the host's source tree using the @ alias.
-//
-// To switch to federated imports for standalone builds, replace:
-//   import { Card, ... } from "@/components/ui/card";
-// with:
-//   import { Card, ... } from "host_shell/ui";
-//
-// See env.d.ts for the ambient type declarations that enable this.
-// ─────────────────────────────────────────────────────────────────────
-
+// UI components provided by the host shell via Module Federation.
+// In monorepo dev, Vite aliases resolve these to the host's source.
+// In production, MF resolves them at runtime from the host's remoteEntry.js.
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import {
+  Badge,
+  Separator,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
+} from "host_shell/ui";
 
 // ── Mock analytics data ──────────────────────────────────────────────
 

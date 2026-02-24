@@ -12,7 +12,11 @@
     "isolatedModules": true,
     "noEmit": true,
     "lib": ["ES2020", "DOM", "DOM.Iterable"],
-    "types": []
+    "baseUrl": ".",
+    "types": [],
+    "paths": {
+      "*": ["./@mf-types/*"]
+    }
   },
-  "include": ["src", "src/env.d.ts"]
+  "include": ["src", "src/env.d.ts", "./@mf-types"]
 }

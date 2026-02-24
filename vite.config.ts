@@ -35,11 +35,16 @@ export default defineConfig(({ mode }) => ({
         "sonner": { singleton: true, requiredVersion: "^1.7.4" },
         "next-themes": { singleton: true, requiredVersion: "^0.3.0" },
       },
+      // Auto-generate type definitions for exposed modules
+      dts: {},
     }),
   ].filter(Boolean),
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
+      // Allow the host to compile example apps that import host_shell/ui
+      "host_shell/ui": path.resolve(__dirname, "./src/components/ui/index.ts"),
+      "host_shell/lib/utils": path.resolve(__dirname, "./src/lib/utils.ts"),
     },
   },
   build: {

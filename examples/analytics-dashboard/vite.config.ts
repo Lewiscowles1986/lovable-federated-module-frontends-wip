@@ -13,6 +13,14 @@ export default defineConfig({
         exposes: {
           "./App": "./src/App.tsx",
         },
+        remotes: {
+          host_shell: {
+            type: "module",
+            name: "host_shell",
+            entry: "http://localhost:8080/remoteEntry.js",
+          },
+        },
+        dts: true,
       })
     ),
   ],

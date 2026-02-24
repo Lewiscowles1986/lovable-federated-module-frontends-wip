@@ -38,7 +38,7 @@ const DEFAULT_SHARED: Record<string, { singleton: boolean; requiredVersion: stri
  * ```
  */
 export function createFederationConfig(options: FederationConfigOptions) {
-  return {
+  const config: Record<string, unknown> = {
     name: options.name,
     filename: "remoteEntry.js",
     exposes: options.exposes,
@@ -47,4 +47,14 @@ export function createFederationConfig(options: FederationConfigOptions) {
       ...options.additionalShared,
     },
   };
+
+  if (options.remotes) {
+    config.remotes = options.remotes;
+  }
+
+  if (options.dts !== undefined) {
+    config.dts = options.dts === true ? {} : options.dts;
+  }
+
+  return config;
 }

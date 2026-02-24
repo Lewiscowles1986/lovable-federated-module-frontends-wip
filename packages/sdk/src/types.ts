@@ -31,4 +31,24 @@ export interface FederationConfigOptions {
    * @tanstack/react-query, react-hook-form, sonner, next-themes.
    */
   additionalShared?: Record<string, { singleton?: boolean; requiredVersion?: string }>;
+  /**
+   * Remotes this app consumes. Typically includes the host shell.
+   * @example
+   * ```ts
+   * remotes: {
+   *   host_shell: {
+   *     type: "module",
+   *     name: "host_shell",
+   *     entry: "http://localhost:8080/remoteEntry.js",
+   *   },
+   * }
+   * ```
+   */
+  remotes?: Record<string, { type: string; name: string; entry: string }>;
+  /**
+   * Configure type generation/consumption for Module Federation.
+   * Set to `true` to enable defaults, or pass an object for fine control.
+   * @see https://module-federation.io/configure/dts
+   */
+  dts?: boolean | Record<string, unknown>;
 }

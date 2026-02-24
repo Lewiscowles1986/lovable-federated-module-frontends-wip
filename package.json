@@ -3,7 +3,11 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "workspaces": ["packages/types", "packages/sdk", "examples/*"],
+  "workspaces": [
+    "packages/types",
+    "packages/sdk",
+    "examples/*"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -20,6 +24,7 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
+    "@module-federation/typescript": "^3.1.6",
     "@module-federation/vite": "^1.11.0",
     "@radix-ui/react-accordion": "^1.2.11",
     "@radix-ui/react-alert-dialog": "^1.1.14",
