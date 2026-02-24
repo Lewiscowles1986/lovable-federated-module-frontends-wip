@@ -1,4 +1,4 @@
-import type { FederationConfigOptions } from "./types";
+import type { FederationConfigOptions, ModuleFederationOptions } from "./types";
 
 /**
  * Default shared dependencies that must be singletons to avoid
@@ -37,8 +37,8 @@ const DEFAULT_SHARED: Record<string, { singleton: boolean; requiredVersion: stri
  * });
  * ```
  */
-export function createFederationConfig(options: FederationConfigOptions) {
-  const config: Record<string, unknown> = {
+export function createFederationConfig(options: FederationConfigOptions): ModuleFederationOptions {
+  const config: Partial<ModuleFederationOptions> = {
     name: options.name,
     filename: "remoteEntry.js",
     exposes: options.exposes,
@@ -53,8 +53,8 @@ export function createFederationConfig(options: FederationConfigOptions) {
   }
 
   if (options.dts !== undefined) {
-    config.dts = options.dts === true ? {} : options.dts;
+    config.dts = options.dts === true ? true : options.dts;
   }
 
-  return config;
+  return config as ModuleFederationOptions;
 }

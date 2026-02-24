@@ -24,8 +24,6 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
-    "@module-federation/typescript": "^3.1.6",
-    "@module-federation/vite": "^1.11.0",
     "@radix-ui/react-accordion": "^1.2.11",
     "@radix-ui/react-alert-dialog": "^1.1.14",
     "@radix-ui/react-aspect-ratio": "^1.1.7",
@@ -77,6 +75,8 @@
     "zod": "^3.25.76"
   },
   "devDependencies": {
+    "@module-federation/typescript": "^3.1.6",
+    "@module-federation/vite": "^1.11.0",
     "@eslint/js": "^9.32.0",
     "@tailwindcss/typography": "^0.5.16",
     "@testing-library/jest-dom": "^6.6.0",

@@ -12,7 +12,6 @@
     "isolatedModules": true,
     "noEmit": true,
     "lib": ["ES2020", "DOM", "DOM.Iterable"],
-    "baseUrl": ".",
     "types": [],
     "paths": {
       "*": ["./@mf-types/*"]
