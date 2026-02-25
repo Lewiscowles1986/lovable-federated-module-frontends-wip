@@ -19,8 +19,8 @@ export default defineConfig(({ mode }) => ({
       name: "host_shell",
       filename: "remoteEntry.js",
       exposes: {
-        "host_shell/ui": "./src/components/ui/index.ts",
-        "host_shell/utils": "./src/lib/utils.ts",
+        "./host_shell/ui": "./src/components/ui/index.ts",
+        "./host_shell/utils": "./src/lib/utils.ts",
       },
       // Remotes are loaded dynamically at runtime via the registry API,
       // so we leave this empty. The useFederatedApp hook resolves them.
@@ -42,8 +42,8 @@ export default defineConfig(({ mode }) => ({
     alias: {
       "@": path.resolve(__dirname, "./src"),
       // Allow the host to compile example apps that import host_shell/ui
-      "host_shell/ui": path.resolve(__dirname, "./src/components/ui/index.ts"),
-      "host_shell/lib/utils": path.resolve(__dirname, "./src/lib/utils.ts"),
+      "./host_shell/ui": path.resolve(__dirname, "./src/components/ui/index.ts"),
+      "./host_shell/lib/utils": path.resolve(__dirname, "./src/lib/utils.ts"),
     },
   },
   build: {

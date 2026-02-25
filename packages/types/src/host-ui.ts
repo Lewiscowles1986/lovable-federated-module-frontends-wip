@@ -2,7 +2,7 @@
  * Type-level description of what the host shell exposes via Module Federation.
  *
  * Remote apps can reference these types for autocomplete / type-checking
- * when importing from `"host_shell/ui"` or `"host_shell/lib/utils"`.
+ * when importing from `"./host_shell/ui"` or `"./host_shell/lib/utils"`.
  *
  * At runtime the actual modules are resolved by Module Federation;
  * these types exist only for the TypeScript compiler.

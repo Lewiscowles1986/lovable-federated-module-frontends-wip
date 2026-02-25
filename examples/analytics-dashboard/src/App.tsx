@@ -29,7 +29,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "host_shell/ui";
+} from "./host_shell/ui";
 
 // ── Mock analytics data ──────────────────────────────────────────────
 

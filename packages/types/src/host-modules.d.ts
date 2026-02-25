@@ -8,7 +8,7 @@
  *   /// <reference types="@host-shell/types/host-modules" />
  */
 
-declare module "host_shell/ui" {
+declare module "./host_shell/ui" {
   // Re-exports every shadcn/ui component from the host shell.
   // The full list includes: Accordion, Alert, AlertDialog, AspectRatio, Avatar,
   // Badge, Breadcrumb, Button, Calendar, Card, Carousel, Chart, Checkbox,
@@ -53,7 +53,7 @@ declare module "host_shell/ui" {
   export default _default;
 }
 
-declare module "host_shell/lib/utils" {
+declare module "./host_shell/lib/utils" {
   /** Tailwind CSS class merge utility (clsx + tailwind-merge). */
   export function cn(...inputs: Array<string | undefined | null | false | Record<string, boolean>>): string;
 }
