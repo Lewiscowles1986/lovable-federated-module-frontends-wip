@@ -7,6 +7,11 @@ async function bootstrap() {
   // When a real backend is available, remove this block or gate behind an env var.
   const { worker } = await import("./mocks/browser");
   await worker.start({
+    serviceWorker: {
+      options: {
+        scope: '/',
+      },
+    },
     onUnhandledRequest: "bypass",
   });
 
