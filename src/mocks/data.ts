@@ -29,7 +29,7 @@ export const mockApps: RemoteApp[] = [
     status: "available",
   },
   {
-    id: "analytics-dashboard",
+    id: "analytics_dashboard",
     name: "Analytics Dashboard",
     description: "Charts, trends, and traffic analytics",
     icon: "BarChart3",
@@ -61,8 +61,8 @@ export const mockManifests: Record<string, RemoteManifest> = {
     exposedModules: { "./Profile": "./src/Profile.tsx" },
     shared: ["react", "react-dom", "react-router-dom"],
   },
-  "analytics-dashboard": {
-    id: "analytics-dashboard",
+  "analytics_dashboard": {
+    id: "analytics_dashboard",
     name: "analytics_dashboard",
     remoteEntry: "http://localhost:5174/remoteEntry.js",
     exposedModules: { "./App": "./src/App.tsx" },

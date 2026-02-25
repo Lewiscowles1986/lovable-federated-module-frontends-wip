@@ -4,7 +4,8 @@ import { federation } from "@module-federation/vite";
 import { createFederationConfig } from "@host-shell/sdk";
 
 // https://vitejs.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  publicPath: "http://127.0.0.1:5174/",
   plugins: [
     react(),
     federation(
@@ -30,4 +31,4 @@ export default defineConfig({
       external: ['@host-shell/sdk'],
     },
   },
-});
+}));

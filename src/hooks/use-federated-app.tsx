@@ -1,19 +1,6 @@
 import { useState, useEffect, ComponentType } from "react";
 import { RemoteApp } from "@/types/app-registry";
-
-// Simulated remote module components
-import { DashboardWidget } from "@/mocks/remote-components/DashboardWidget";
-import { SettingsPanel } from "@/mocks/remote-components/SettingsPanel";
-import { UserProfile } from "@/mocks/remote-components/UserProfile";
-import { AnalyticsDashboard } from "../../examples/analytics-dashboard/src/App";
 import { FallbackModule } from "@/mocks/remote-components/FallbackModule";
-
-const moduleRegistry: Record<string, ComponentType> = {
-  "dashboard-widget": DashboardWidget,
-  "settings-panel": SettingsPanel,
-  "user-profile": UserProfile,
-  "analytics-dashboard": AnalyticsDashboard,
-};
 
 interface FederatedAppState {
   Component: ComponentType | null;
@@ -36,29 +23,87 @@ export function useFederatedApp(app: RemoteApp | null): FederatedAppState {
 
     setState({ Component: null, loading: true, error: null });
 
-    // Simulate fetching the manifest then loading the module
-    const load = async () => {
+    const loadRemoteModule = async () => {
       try {
-        const res = await fetch(`/api/apps/${app.id}/manifest`);
-        if (!res.ok) throw new Error(`Manifest fetch failed: ${res.status}`);
-        await res.json();
+        // Step 1: Fetch the manifest to get the remote entry URL
+        const manifestRes = await fetch(`/api/apps/${app.id}/manifest`);
+        if (!manifestRes.ok) {
+          throw new Error(`Manifest fetch failed: ${manifestRes.status}`);
+        }
+        const manifest = await manifestRes.json();
+        const remoteEntryUrl = manifest.remoteEntry; // e.g., "http://localhost:3001/remoteEntry.js"
 
-        // Simulate module resolution delay
-        await new Promise((r) => setTimeout(r, 600 + Math.random() * 400));
+        // Step 2: Dynamically load the remoteEntry.js script
+        await loadScript(remoteEntryUrl);
 
-        const Component = moduleRegistry[app.id] || FallbackModule;
+        // Step 3: Initialize the shared scope (required for Module Federation)
+        await initializeSharedScope();
+
+        // Step 4: Get the container from the loaded remote entry
+        const container = (window as any)[app.id]; // e.g., window["analytics-dashboard"]
+        if (!container) {
+          throw new Error(
+            `Remote container "${app.id}" not found. Make sure remoteEntry.js exports it.`
+          );
+        }
+
+        // Step 5: Initialize the container
+        await container.init((window as any).__webpack_share_scopes__.default);
+
+        // Step 6: Get the factory for the specific module (e.g., "./App")
+        const factory = await container.get(manifest.exposedModule || "./App");
+        const Module = factory();
+
+        // Step 7: Extract the default export or the component
+        const Component = Module.default || Module;
+
+        if (!Component || typeof Component !== "function") {
+          throw new Error(
+            `Invalid component exported from remote module "${app.id}"`
+          );
+        }
+
         setState({ Component, loading: false, error: null });
       } catch (e) {
+        console.error("Failed to load remote module:", e);
         setState({
           Component: null,
           loading: false,
-          error: e instanceof Error ? e.message : "Failed to load remote module",
+          error:
+            e instanceof Error ? e.message : "Failed to load remote module",
         });
       }
     };
 
-    load();
+    loadRemoteModule();
   }, [app?.id]);
 
   return state;
+}
+
+/**
+ * Dynamically load a script by URL
+ */
+function loadScript(url: string): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = url;
+    script.type = "text/javascript";
+    script.async = true;
+
+    script.onload = () => resolve();
+    script.onerror = () =>
+      reject(new Error(`Failed to load script from ${url}`));
+
+    document.head.appendChild(script);
+  });
+}
+
+/**
+ * Initialize the shared scope for Module Federation
+ */
+async function initializeSharedScope(): Promise<void> {
+  if (!(window as any).__webpack_share_scopes__) {
+    (window as any).__webpack_share_scopes__ = { default: {} };
+  }
 }

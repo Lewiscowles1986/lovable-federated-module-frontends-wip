@@ -5,6 +5,7 @@ import { federation } from "@module-federation/vite";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
+  publicPath: "http://127.0.0.1:8080/",
   server: {
     host: "::",
     port: 8080,

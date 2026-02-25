@@ -68,7 +68,7 @@ export function AnalyticsDashboard() {
         <div>
           <h2 className="text-2xl font-bold tracking-tight">Analytics</h2>
           <p className="text-muted-foreground">
-            Traffic and engagement overview
+            Traffic and engagement overview (federated)
           </p>
         </div>
         <Select value={range} onValueChange={setRange}>
