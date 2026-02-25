@@ -33,7 +33,7 @@ export const mockApps: RemoteApp[] = [
     name: "Analytics Dashboard",
     description: "Charts, trends, and traffic analytics",
     icon: "BarChart3",
-    remoteEntryUrl: "/remotes/analytics-dashboard/remoteEntry.js",
+    remoteEntryUrl: "http://localhost:5174/remoteEntry.js",
     exposedModule: "./App",
     status: "available",
   },
@@ -64,7 +64,7 @@ export const mockManifests: Record<string, RemoteManifest> = {
   "analytics-dashboard": {
     id: "analytics-dashboard",
     name: "analytics_dashboard",
-    remoteEntry: "/remotes/analytics-dashboard/remoteEntry.js",
+    remoteEntry: "http://localhost:5174/remoteEntry.js",
     exposedModules: { "./App": "./src/App.tsx" },
     shared: ["react", "react-dom", "react-router-dom"],
   },

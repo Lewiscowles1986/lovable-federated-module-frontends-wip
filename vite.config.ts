@@ -1,7 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
-import { componentTagger } from "lovable-tagger";
 import { federation } from "@module-federation/vite";
 
 // https://vitejs.dev/config/
@@ -15,13 +14,12 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     react(),
-    mode === "development" && componentTagger(),
     federation({
       name: "host_shell",
       filename: "remoteEntry.js",
       exposes: {
-        "./ui": "./src/components/ui/index.ts",
-        "./lib/utils": "./src/lib/utils.ts",
+        "host_shell/ui": "./src/components/ui/index.ts",
+        "host_shell/utils": "./src/lib/utils.ts",
       },
       // Remotes are loaded dynamically at runtime via the registry API,
       // so we leave this empty. The useFederatedApp hook resolves them.

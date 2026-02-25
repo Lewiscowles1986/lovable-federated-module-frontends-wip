@@ -1,11 +1,6 @@
-export { defineRemoteApp } from "./define-remote-app";
-export { createFederationConfig } from "./create-federation-config";
-export type { DefineRemoteAppOptions, FederationConfigOptions } from "./types";
+export * from "./define-remote-app.js";
+export * from "./create-federation-config.js";
+export type * from "./types.js";
 
 // Re-export all types for convenience
-export type {
-  RemoteApp,
-  RemoteManifest,
-  RemoteAppConfig,
-  FederatedAppState,
-} from "@host-shell/types";
+export type * from "@host-shell/types";

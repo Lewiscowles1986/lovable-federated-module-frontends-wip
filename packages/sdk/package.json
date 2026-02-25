@@ -13,18 +13,16 @@
   },
   "files": ["dist"],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc",
     "typecheck": "tsc --noEmit",
     "prepublishOnly": "npm run build",
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@host-shell/types": "^0.1.0"
+    "@host-shell/types": "*"
   },
   "peerDependencies": {
     "@module-federation/vite": ">=1.0.0",
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0",
     "vite": ">=5.0.0"
   },
   "peerDependenciesMeta": {

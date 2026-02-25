@@ -21,7 +21,7 @@
   },
   "files": ["dist", "src/host-modules.d.ts"],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc",
     "typecheck": "tsc --noEmit",
     "prepublishOnly": "npm run build",
     "clean": "rm -rf dist"

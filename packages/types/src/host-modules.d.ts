@@ -38,6 +38,13 @@ declare module "host_shell/ui" {
   export const Separator: any;
   export const Tooltip: any;
   export const Toaster: any;
+  export const SelectValue: any;
+  export const SelectTrigger: any;
+  export const SelectContent: any;
+  export const SelectItem: any;
+  export const TabsList: any;
+  export const TabsTrigger: any;
+  export const TabsContent: any;
   export const SonnerToaster: any;
   export const useToast: any;
   export const toast: any;

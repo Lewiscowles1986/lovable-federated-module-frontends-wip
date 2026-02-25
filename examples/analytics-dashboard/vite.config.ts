@@ -25,5 +25,9 @@ export default defineConfig({
     ),
   ],
   server: { port: 5174 },
-  build: { target: "chrome89" },
+  build: {
+    target: "chrome89", rollupOptions: {
+      external: ['@host-shell/sdk'],
+    },
+  },
 });
